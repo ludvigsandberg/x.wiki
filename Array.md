@@ -1,3 +1,4 @@
+# Array
 Generic, dynamic array
 
 ## Header
@@ -11,6 +12,7 @@ xarr(int) a;
 ```
 ```c
 typedef xarr(int) int_arr_t;
+
 int_arr_t a;
 ```
 
