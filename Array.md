@@ -1,12 +1,11 @@
-# Array
 Generic, dynamic array
 
-## Header
+# Header
 ```c
 #include <x/arr.h>
 ```
 
-## Create
+# Create
 ```c
 xarr(int) a;
 ```
@@ -15,7 +14,7 @@ typedef xarr(int) int_arr_t;
 int_arr_t a;
 ```
 
-## Init
+# Init
 ```c
 xarr_new_n(a, 10);
 
@@ -26,27 +25,27 @@ xarr_new_reserve(a, 10);
 xarr_new_reserve_zero(a, 10);
 ```
 
-## Free
+# Free
 ```c
 xarr_free(a);
 ```
 
-## Length
+# Length
 ```c
 xalen(a); // size_t
 ```
 
-## Capacity
+# Capacity
 ```c
 xacap(a); // size_t
 ```
 
-## Resize
+# Resize
 ```c
 xarr_resize(a, 20);
 ```
 
-## Insert
+# Insert
 ```c
 size_t idx = 5;
 int elem = 123;
@@ -72,7 +71,7 @@ int elems[] = {1, 2, 3};
 xarr_append_n(a, 3, elems);
 ```
 
-## Remove
+# Remove
 ```c
 size_t idx = 5;
 
