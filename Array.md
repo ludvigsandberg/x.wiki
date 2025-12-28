@@ -18,6 +18,9 @@ int_arr_t a;
 
 ## Init
 ```c
+xarr_new(a);
+```
+```c
 xarr_new_n(a, 10);
 ```
 ```c
