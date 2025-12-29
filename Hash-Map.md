@@ -17,57 +17,40 @@ str_to_int_map_t m;
 ```
 
 ## Hashing
-### Strings
-The `<x/string.h>` header has built in hashing and equality functions for `xarr(char)` strings and null terminated `char *` strings
+Hash maps require hashing algorithms and they vary between types, 
+it's up to the user to create and provide these algorithms
 
 Example
 ```c
 #include <x/map.h>
-#include <x/arr.h>
-#include <x/string.h>
+#include <stdint.h>
+#include <string.h>
+#include <stdbool.h>
 
-// xarr(char) string
+uint64_t hash(const char **key) {
+    uint64_t hash = 14695981039346656037ul;
 
-xmap(xarr(char), int) m;
-xmap_new(m);
+    for (size_t i = 0; i < strlen(*key); ++i) {
+        hash ^= (uint64_t)(uint8_t)(*key)[i];
+        hash *= 1099511628211ul;
+    }
 
-xarr(char) key;
-xarr_from_string_literal(key, "hello", 5);
-
-int val = 123;
-
-xmap_set(m, xstring_hash, xstring_eq, key, val);
-
-// null terminated string
-
-xmap(char *, int) m;
-xmap_new(m);
-
-char *key = "hello";
-int val = 123;
-
-xmap_set(m, xstring_hash_nt, xstring_eq_nt, key, val);
-```
-
-### Custom Types
-For other types of keys you should create your own hashing and equality functions
-
-Example
-```c
-#include <x/map.h>
-
-uint64_t hash(const int *key) {
-    return (uint64_t)*key;
+    return hash;
 }
 
-bool eq(const int *a, const int *b) {
-    return *a == *b;
+bool eq(const char **a, const char **b) {
+    return strlen(*a) == strlen(*b) && memcmp(*a, *b, strlen(*a)) == 0;
 }
 
-xmap(int, int) m;
-xmap_new(m);
-
-xmap_set(m, hash, eq, (int){123}, (int){456});
+int main() {
+    xmap(char *, int) m;
+    xmap_new(m);
+    
+    char *key = "hello";
+    int val = 123;
+    
+    xmap_set(m, hash, eq, key, val);
+}
 ```
 
 ## Init
@@ -89,8 +72,7 @@ char **key;
 int *val;
 
 xmap_foreach(m, key, val) {
-    // deref key and val to access their data
-    // key is read only
+    // dereference key and val to access their data
 }
 ```
 
