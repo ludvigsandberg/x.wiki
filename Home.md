@@ -1,1 +1,1 @@
-Welcome to the xlib wiki!
+xlib docs
